@@ -4,4 +4,4 @@ Generates a random UUID on startup and outputs it with a timestamp every 5 secon
 
 ## Run with Kubernetes
 ```bash
-kubectl create deployment log-output-dep --image=lucasswier/log-output:1.1
+kubectl apply -f manifests/deployment.yaml
