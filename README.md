@@ -8,3 +8,4 @@
 - **Exercise 1.4:** [todo_app](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.4/todo_app)
 - **Exercise 1.5:** [todo_app](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.5/todo_app)
 - **Exercise 1.6:** [todo_app](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.6/todo_app)
+- **Exercise 1.7:** [log_output](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.7/log_output)
