@@ -12,3 +12,4 @@
 - **Exercise 2.6:** [ConfigMap in project](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.6)
 - **Exercise 2.7:** [Postgres StatefulSet for ping_pong](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.7/ping_pong)
 - **Exercise 2.8:** [Postgres StatefulSet for todo_backend](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.8/todo_backend)
+- **Exercise 2.9:** [CronJob for random Wikipedia todo](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.9/todo_backend)
