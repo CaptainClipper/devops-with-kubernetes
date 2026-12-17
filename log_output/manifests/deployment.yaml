@@ -16,6 +16,12 @@ spec:
       volumes:
         - name: shared-file
           emptyDir: {}
+        - name: config-volume
+          configMap:
+            name: log-output-configmap
+            items:
+              - key: information.txt
+                path: information.txt
       containers:
         - name: log-output-writer
           image: lucasswier/log-output-writer:1.10
@@ -23,7 +29,15 @@ spec:
             - name: shared-file
               mountPath: /usr/src/app/files
         - name: log-output-reader
-          image: lucasswier/log-output-reader:2.1
+          image: lucasswier/log-output-reader:2.5
+          env:
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-configmap
+                  key: MESSAGE
           volumeMounts:
             - name: shared-file
               mountPath: /usr/src/app/files
+            - name: config-volume
+              mountPath: /usr/src/app/config

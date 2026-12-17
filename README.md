@@ -8,3 +8,4 @@
 - **Exercise 2.2:** [todo_app & todo_backend](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.2)
 - **Exercise 2.3:** [exercises namespace](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.3)
 - **Exercise 2.4:** [project namespace](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.4)
+- **Exercise 2.5:** [ConfigMap in log_output](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.5/log_output)
