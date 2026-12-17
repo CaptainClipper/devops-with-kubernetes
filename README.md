@@ -6,3 +6,4 @@
 ## Part 2
 - **Exercise 2.1:** [log_output & ping_pong](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.1)
 - **Exercise 2.2:** [todo_app & todo_backend](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.2)
+- **Exercise 2.3:** [exercises namespace](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.3)
