@@ -11,3 +11,4 @@
 - **Exercise 1.7:** [log_output](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.7/log_output)
 - **Exercise 1.8:** [todo_app](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.8/todo_app)
 - **Exercise 1.9:** [ping_pong](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.9/ping_pong)
+- **Exercise 1.10:** [log_output](https://github.com/CaptainClipper/devops-with-kubernetes/tree/1.10/log_output)

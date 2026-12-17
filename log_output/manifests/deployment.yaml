@@ -12,6 +12,17 @@ spec:
       labels:
         app: log-output
     spec:
+      volumes:
+        - name: shared-file
+          emptyDir: {}
       containers:
-        - name: log-output
-          image: lucasswier/log-output:1.7
+        - name: log-output-writer
+          image: lucasswier/log-output-writer:1.10
+          volumeMounts:
+            - name: shared-file
+              mountPath: /usr/src/app/files
+        - name: log-output-reader
+          image: lucasswier/log-output-reader:1.10
+          volumeMounts:
+            - name: shared-file
+              mountPath: /usr/src/app/files
