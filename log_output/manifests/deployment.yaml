@@ -13,16 +13,17 @@ spec:
         app: log-output
     spec:
       volumes:
-        - name: shared-file
-          emptyDir: {}
+        - name: shared-volume
+          persistentVolumeClaim:
+            claimName: shared-claim
       containers:
         - name: log-output-writer
           image: lucasswier/log-output-writer:1.10
           volumeMounts:
-            - name: shared-file
+            - name: shared-volume
               mountPath: /usr/src/app/files
         - name: log-output-reader
-          image: lucasswier/log-output-reader:1.10
+          image: lucasswier/log-output-reader:1.11
           volumeMounts:
-            - name: shared-file
+            - name: shared-volume
               mountPath: /usr/src/app/files
