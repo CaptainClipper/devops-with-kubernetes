@@ -11,3 +11,4 @@
 - **Exercise 2.5:** [ConfigMap in log_output](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.5/log_output)
 - **Exercise 2.6:** [ConfigMap in project](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.6)
 - **Exercise 2.7:** [Postgres StatefulSet for ping_pong](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.7/ping_pong)
+- **Exercise 2.8:** [Postgres StatefulSet for todo_backend](https://github.com/CaptainClipper/devops-with-kubernetes/tree/2.8/todo_backend)
