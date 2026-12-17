@@ -1,6 +1,7 @@
 const http = require('http');
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
+const TODOS_PATH = process.env.BACKEND_TODOS_PATH;
 const todos = [
   'Learn JavaScript',
   'Learn React',
@@ -8,10 +9,10 @@ const todos = [
 ];
 
 const server = http.createServer((req, res) => {
-  if (req.method === 'GET' && req.url === '/todos') {
+  if (req.method === 'GET' && req.url === TODOS_PATH) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(todos));
-  } else if (req.method === 'POST' && req.url === '/todos') {
+  } else if (req.method === 'POST' && req.url === TODOS_PATH) {
     let body = '';
     req.on('data', (chunk) => { body += chunk; });
     req.on('end', () => {
