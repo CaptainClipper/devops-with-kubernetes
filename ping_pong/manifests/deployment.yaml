@@ -12,13 +12,6 @@ spec:
       labels:
         app: ping-pong
     spec:
-      volumes:
-        - name: shared-volume
-          persistentVolumeClaim:
-            claimName: shared-claim
       containers:
         - name: ping-pong
-          image: lucasswier/ping-pong:1.11
-          volumeMounts:
-            - name: shared-volume
-              mountPath: /usr/src/app/files
+          image: lucasswier/ping-pong:2.1

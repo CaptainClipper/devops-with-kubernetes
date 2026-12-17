@@ -4,12 +4,24 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const timestampFile = path.join('/usr/src/app/files', 'timestamp.txt');
-const pongsFile = path.join('/usr/src/app/files', 'pongs.txt');
 
-const server = http.createServer((req, res) => {
+const getPongs = () => new Promise((resolve) => {
+  http.get('http://ping-pong-svc:2345/pings', (res) => {
+    let data = '';
+    res.on('data', (chunk) => { data += chunk; });
+    res.on('end', () => resolve(data.trim() || '0'));
+  }).on('error', (err) => {
+    console.error('Error fetching pongs:', err.message);
+    resolve('0');
+  });
+});
+
+const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/') {
-    const timestamp = fs.existsSync(timestampFile) ? fs.readFileSync(timestampFile, 'utf8').trim() : 'Waiting for timestamp...';
-    const pongs = fs.existsSync(pongsFile) ? fs.readFileSync(pongsFile, 'utf8').trim() : '0';
+    const timestamp = fs.existsSync(timestampFile)
+      ? fs.readFileSync(timestampFile, 'utf8').trim()
+      : 'Waiting for timestamp...';
+    const pongs = await getPongs();
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end(`${timestamp}.\nPing / Pongs: ${pongs}\n`);
   } else {
