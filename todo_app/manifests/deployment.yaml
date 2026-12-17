@@ -12,9 +12,16 @@ spec:
       labels:
         app: todo-app
     spec:
+      volumes:
+        - name: shared-volume
+          persistentVolumeClaim:
+            claimName: shared-claim
       containers:
         - name: todo-app
-          image: lucasswier/todo-app:1.5
+          image: lucasswier/todo-app:1.12
           env:
             - name: PORT
               value: "3000"
+          volumeMounts:
+            - name: shared-volume
+              mountPath: /usr/src/app/files
