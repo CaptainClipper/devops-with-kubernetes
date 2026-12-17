@@ -15,4 +15,10 @@ spec:
     spec:
       containers:
         - name: ping-pong
-          image: lucasswier/ping-pong:2.1
+          image: lucasswier/ping-pong:2.7
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ping-pong-db-secret
+                  key: DATABASE_URL
