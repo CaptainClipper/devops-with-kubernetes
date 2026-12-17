@@ -49,6 +49,15 @@ const server = http.createServer((req, res) => {
         <body style="font-family: sans-serif; padding: 20px;">
           <h1>The Project App</h1>
           <img src="/image.jpg" alt="Random cached image" style="max-width: 400px; display: block; margin-bottom: 16px;" />
+          <form onsubmit="return false;" style="margin-bottom: 16px;">
+            <input type="text" maxlength="140" placeholder="Write a todo (max 140 chars)" style="width: 260px; padding: 6px;" />
+            <button type="submit" style="padding: 6px 12px;">Create TODO</button>
+          </form>
+          <ul>
+            <li>Learn JavaScript</li>
+            <li>Learn React</li>
+            <li>Build a project</li>
+          </ul>
           <p>DevOps with Kubernetes 2026</p>
         </body>
       </html>
