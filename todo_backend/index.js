@@ -26,6 +26,8 @@ const initDb = async () => {
 };
 
 const server = http.createServer(async (req, res) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+
   if (req.method === 'GET' && req.url === TODOS_PATH) {
     const result = await pool.query('SELECT text FROM todos ORDER BY id ASC');
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -37,15 +39,27 @@ const server = http.createServer(async (req, res) => {
       try {
         const parsed = JSON.parse(body || '{}');
         const text = (parsed.todo || '').trim();
-        if (text && text.length <= 140) {
-          await pool.query('INSERT INTO todos (text) VALUES ($1)', [text]);
-          res.writeHead(201, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, todo: text }));
-        } else {
+
+        if (!text) {
+          console.warn('REJECTED: empty todo received');
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Todo must be 1-140 characters' }));
+          res.end(JSON.stringify({ error: 'Todo cannot be empty' }));
+          return;
         }
+
+        if (text.length > 140) {
+          console.warn(`REJECTED: todo exceeds 140 characters (length=${text.length}): "${text}"`);
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Todo must be 140 characters or less' }));
+          return;
+        }
+
+        await pool.query('INSERT INTO todos (text) VALUES ($1)', [text]);
+        console.log(`CREATED: todo added (length=${text.length}): "${text}"`);
+        res.writeHead(201, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, todo: text }));
       } catch (e) {
+        console.error('REJECTED: invalid JSON payload', e.message);
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Invalid JSON' }));
       }
