@@ -5,6 +5,7 @@ resources:
   - manifests/configmap.yaml
   - manifests/deployment.yaml
   - manifests/ingress.yaml
+  - manifests/persistentvolumeclaim.yaml
   - manifests/service.yaml
 
 images:
