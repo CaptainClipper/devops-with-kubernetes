@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: db-backup
+  namespace: project
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: google/cloud-sdk:slim
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  apt-get update && apt-get install -y --no-install-recommends postgresql-client
+                  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+                  FILE="/tmp/backup-${TIMESTAMP}.sql"
+                  pg_dump -v "$DATABASE_URL" > "$FILE"
+                  gcloud auth activate-service-account --key-file=/secrets/key.json
+                  gsutil cp "$FILE" "gs://dwk-todo-backups-dwk-gke-518110/backup-${TIMESTAMP}.sql"
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-secret
+                      key: DATABASE_URL
+              volumeMounts:
+                - name: storage-sa-key
+                  mountPath: /secrets
+                  readOnly: true
+          volumes:
+            - name: storage-sa-key
+              secret:
+                secretName: storage-sa-key
